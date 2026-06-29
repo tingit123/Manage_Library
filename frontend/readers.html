@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Độc giả - Thư viện</title>
+    <meta name="description" content="Quản lý danh sách độc giả thư viện">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">📚</span>
+                <h2>QUẢN LÝ THƯ VIỆN</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><span class="menu-icon">🏠</span> <span>Trang chủ</span></a></li>
+                <li><a href="books.html"><span class="menu-icon">📚</span> <span>Quản lý sách</span></a></li>
+                <li><a href="readers.html" class="active"><span class="menu-icon">👤</span> <span>Quản lý độc giả</span></a></li>
+                <li><a href="borrow.html"><span class="menu-icon">📖</span> <span>Mượn / Trả sách</span></a></li>
+                <li class="logout-link"><a href="#" onclick="logout()"><span class="menu-icon">🚪</span> <span>Đăng xuất</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>👤 Quản lý Độc giả</h1>
+                <button class="btn btn-primary" onclick="openAddReader()">➕ Thêm độc giả</button>
+            </div>
+
+            <div id="alert-message" class="alert"></div>
+
+            <!-- Tìm kiếm -->
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="🔍 Tìm kiếm theo tên, mã độc giả, số điện thoại...">
+                <button class="btn btn-info" onclick="searchReaders()">Tìm kiếm</button>
+            </div>
+
+            <!-- Bảng độc giả -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã ĐG</th>
+                                    <th>Họ tên</th>
+                                    <th>Ngày sinh</th>
+                                    <th>Giới tính</th>
+                                    <th>Địa chỉ</th>
+                                    <th>SĐT</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="readers-table-body">
+                                <tr>
+                                    <td colspan="7" class="text-center">Đang tải...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL THÊM/SỬA ĐỘC GIẢ -->
+    <div class="modal-overlay" id="reader-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Thêm độc giả mới</h2>
+                <button class="modal-close" onclick="closeModal('reader-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reader-form" data-mode="add">
+                    <div class="form-group">
+                        <label for="MaDG">Mã độc giả</label>
+                        <input type="text" id="MaDG" placeholder="VD: DG001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="HoTen">Họ tên</label>
+                        <input type="text" id="HoTen" placeholder="Nhập họ tên" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="NgaySinh">Ngày sinh</label>
+                            <input type="date" id="NgaySinh">
+                        </div>
+                        <div class="form-group">
+                            <label for="GioiTinh">Giới tính</label>
+                            <select id="GioiTinh">
+                                <option value="">-- Chọn --</option>
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="DiaChi">Địa chỉ</label>
+                        <input type="text" id="DiaChi" placeholder="Nhập địa chỉ">
+                    </div>
+                    <div class="form-group">
+                        <label for="SDT">Số điện thoại</label>
+                        <input type="text" id="SDT" placeholder="Nhập SĐT">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('reader-modal')">Hủy</button>
+                <button class="btn btn-primary" onclick="saveReader()">💾 Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/readers.js"></script>
+</body>
+</html>

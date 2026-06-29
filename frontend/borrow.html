@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mượn / Trả Sách - Thư viện</title>
+    <meta name="description" content="Quản lý mượn trả sách trong thư viện">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">📚</span>
+                <h2>QUẢN LÝ THƯ VIỆN</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><span class="menu-icon">🏠</span> <span>Trang chủ</span></a></li>
+                <li><a href="books.html"><span class="menu-icon">📚</span> <span>Quản lý sách</span></a></li>
+                <li><a href="readers.html"><span class="menu-icon">👤</span> <span>Quản lý độc giả</span></a></li>
+                <li><a href="borrow.html" class="active"><span class="menu-icon">📖</span> <span>Mượn / Trả sách</span></a></li>
+                <li class="logout-link"><a href="#" onclick="logout()"><span class="menu-icon">🚪</span> <span>Đăng xuất</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>📖 Mượn / Trả Sách</h1>
+                <button class="btn btn-primary" onclick="openBorrowForm()">➕ Tạo phiếu mượn</button>
+            </div>
+
+            <div id="alert-message" class="alert"></div>
+
+            <!-- Bảng phiếu mượn -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📋 Danh sách phiếu mượn</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã phiếu</th>
+                                    <th>Độc giả</th>
+                                    <th>Sách</th>
+                                    <th>Ngày mượn</th>
+                                    <th>Hạn trả</th>
+                                    <th>Ngày trả</th>
+                                    <th>Trạng thái</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="borrows-table-body">
+                                <tr>
+                                    <td colspan="8" class="text-center">Đang tải...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL MƯỢN SÁCH -->
+    <div class="modal-overlay" id="borrow-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>📖 Tạo phiếu mượn sách</h2>
+                <button class="modal-close" onclick="closeModal('borrow-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="borrow-form">
+                    <div class="form-group">
+                        <label for="borrow-MaMuon">Mã phiếu mượn</label>
+                        <input type="text" id="borrow-MaMuon" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="borrow-MaDG">Chọn độc giả</label>
+                        <select id="borrow-MaDG" required>
+                            <option value="">-- Chọn độc giả --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="borrow-MaSach">Chọn sách</label>
+                        <select id="borrow-MaSach" required>
+                            <option value="">-- Chọn sách --</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="borrow-NgayMuon">Ngày mượn</label>
+                            <input type="date" id="borrow-NgayMuon" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="borrow-HanTra">Hạn trả</label>
+                            <input type="date" id="borrow-HanTra" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('borrow-modal')">Hủy</button>
+                <button class="btn btn-primary" onclick="saveBorrow()">📖 Mượn sách</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/borrow.js"></script>
+</body>
+</html>

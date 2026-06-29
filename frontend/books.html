@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Sách - Thư viện</title>
+    <meta name="description" content="Quản lý danh sách sách trong thư viện">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">📚</span>
+                <h2>QUẢN LÝ THƯ VIỆN</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><span class="menu-icon">🏠</span> <span>Trang chủ</span></a></li>
+                <li><a href="books.html" class="active"><span class="menu-icon">📚</span> <span>Quản lý sách</span></a></li>
+                <li><a href="readers.html"><span class="menu-icon">👤</span> <span>Quản lý độc giả</span></a></li>
+                <li><a href="borrow.html"><span class="menu-icon">📖</span> <span>Mượn / Trả sách</span></a></li>
+                <li class="logout-link"><a href="#" onclick="logout()"><span class="menu-icon">🚪</span> <span>Đăng xuất</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>📚 Quản lý Sách</h1>
+                <button class="btn btn-primary" onclick="openAddBook()">➕ Thêm sách</button>
+            </div>
+
+            <div id="alert-message" class="alert"></div>
+
+            <!-- Tìm kiếm -->
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="🔍 Tìm kiếm theo tên sách, mã sách, tác giả, thể loại...">
+                <button class="btn btn-info" onclick="searchBooks()">Tìm kiếm</button>
+            </div>
+
+            <!-- Bảng sách -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã sách</th>
+                                    <th>Tên sách</th>
+                                    <th>Tác giả</th>
+                                    <th>Thể loại</th>
+                                    <th>NXB</th>
+                                    <th>Năm XB</th>
+                                    <th>Số lượng</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="books-table-body">
+                                <tr>
+                                    <td colspan="8" class="text-center">Đang tải...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL THÊM/SỬA SÁCH -->
+    <div class="modal-overlay" id="book-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Thêm sách mới</h2>
+                <button class="modal-close" onclick="closeModal('book-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="book-form" data-mode="add">
+                    <div class="form-group">
+                        <label for="MaSach">Mã sách</label>
+                        <input type="text" id="MaSach" placeholder="VD: S001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="TenSach">Tên sách</label>
+                        <input type="text" id="TenSach" placeholder="Nhập tên sách" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="TacGia">Tác giả</label>
+                            <input type="text" id="TacGia" placeholder="Nhập tên tác giả" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="TheLoai">Thể loại</label>
+                            <input type="text" id="TheLoai" placeholder="VD: CNTT" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="NXB">Nhà xuất bản</label>
+                            <input type="text" id="NXB" placeholder="Nhập NXB" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="NamXB">Năm xuất bản</label>
+                            <input type="number" id="NamXB" placeholder="VD: 2025" min="1900" max="2100" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="SoLuong">Số lượng</label>
+                        <input type="number" id="SoLuong" placeholder="Nhập số lượng" min="0" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('book-modal')">Hủy</button>
+                <button class="btn btn-primary" onclick="saveBook()">💾 Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/books.js"></script>
+</body>
+</html>

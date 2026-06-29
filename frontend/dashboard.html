@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Quản lý Thư viện</title>
+    <meta name="description" content="Trang tổng quan hệ thống quản lý thư viện">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">📚</span>
+                <h2>QUẢN LÝ THƯ VIỆN</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="active"><span class="menu-icon">🏠</span> <span>Trang chủ</span></a></li>
+                <li><a href="books.html"><span class="menu-icon">📚</span> <span>Quản lý sách</span></a></li>
+                <li><a href="readers.html"><span class="menu-icon">👤</span> <span>Quản lý độc giả</span></a></li>
+                <li><a href="borrow.html"><span class="menu-icon">📖</span> <span>Mượn / Trả sách</span></a></li>
+                <li class="logout-link"><a href="#" onclick="logout()"><span class="menu-icon">🚪</span> <span>Đăng xuất</span></a></li>
+            </ul>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>🏠 Trang chủ - Thống kê tổng quan</h1>
+            </div>
+
+            <div id="alert-message" class="alert"></div>
+
+            <!-- Thẻ thống kê -->
+            <div class="dashboard-cards">
+                <div class="stat-card">
+                    <div class="card-icon blue">📚</div>
+                    <div class="card-info">
+                        <h3 id="stat-total-books">0</h3>
+                        <p>Tổng đầu sách</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="card-icon green">📦</div>
+                    <div class="card-info">
+                        <h3 id="stat-total-copies">0</h3>
+                        <p>Tổng số bản sách trong kho</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="card-icon orange">👤</div>
+                    <div class="card-info">
+                        <h3 id="stat-total-readers">0</h3>
+                        <p>Tổng độc giả</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="card-icon red">📖</div>
+                    <div class="card-info">
+                        <h3 id="stat-borrowing">0</h3>
+                        <p>Đang mượn</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="card-icon green">✅</div>
+                    <div class="card-info">
+                        <h3 id="stat-returned">0</h3>
+                        <p>Đã trả</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hướng dẫn nhanh -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📋 Hướng dẫn sử dụng</h2>
+                </div>
+                <div class="card-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Chức năng</th>
+                                <th>Mô tả</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>📚 Quản lý sách</strong></td>
+                                <td>Thêm, sửa, xóa và tìm kiếm sách trong thư viện</td>
+                            </tr>
+                            <tr>
+                                <td><strong>👤 Quản lý độc giả</strong></td>
+                                <td>Quản lý thông tin độc giả đến mượn sách</td>
+                            </tr>
+                            <tr>
+                                <td><strong>📖 Mượn / Trả sách</strong></td>
+                                <td>Tạo phiếu mượn sách và xử lý trả sách</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🚪 Đăng xuất</strong></td>
+                                <td>Thoát khỏi hệ thống quản trị</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
